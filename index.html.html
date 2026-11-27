@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청풍마음쉼터 프로그램 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  공공기관 안내 사이트: 차분하고 정돈된 톤, 학부모·교사가 바로 신청 정보를 찾을 수 있게
+   IDEA   청풍호 숲길 안내판: 숲 초록 바탕의 표지판, 호수 파랑, 모닥불 주황 한 점
+   PICTURE 청풍호와 산, 소나무 숲 사이 숲속의 집과 모닥불이 있는 층층 풍경
+   COLOUR 흰 바탕, 소나무 초록 #1d5a3c 주조, 호수 파랑 #2a6f97 보조, 모닥불 #e4572e 강조
+   TYPE   Gothic A1 800 제목 + Noto Sans KR 본문
+   LAYOUT 상단 내비 → 제목 띠 → 전폭 풍경 → 프로그램(목록+상세) → 연간일정 → 시설 → 실적 → 이용안내 → 푸터. 600px 이하 1열 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a14);--ink:light-dark(#14201a,#e6efe9);--mute:light-dark(#4d5d54,#a9bbb0);--pine:light-dark(#1d5a3c,#5fb487);--pineD:light-dark(#123d29,#0a2418);--lake:light-dark(#2a6f97,#6fb1d6);--fire:light-dark(#e4572e,#ff7a52);--panel:light-dark(#f1f6f2,#14251d);--line:light-dark(#d6e2da,#24392e);--sky:light-dark(#e8f1ec,#0f2119)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--lake)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--pineD);color:#fff;padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{color:#d9eee2;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+.links a:hover,.links a:focus-visible{background:#ffffff1f;color:#fff;outline:none}
+.hero{background:var(--sky);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p.lead{font-size:17px;color:var(--mute);margin-top:14px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font-family:"Gothic A1",sans-serif;font-size:clamp(24px,3vw,32px);color:var(--pine);white-space:nowrap}
+.fact span{font-size:14px;color:var(--mute)}
+.scene{display:block;width:100%;height:clamp(200px,30vw,380px);background:var(--sky)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{color:var(--mute);max-width:40em}
+.prog{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.plist{display:grid;gap:8px}
+.pbtn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--bg);min-height:44px}
+.pbtn:hover{border-color:var(--pine)}
+.pbtn:focus-visible{outline:3px solid var(--lake);outline-offset:2px}
+.pbtn[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.pbtn[aria-selected=true] small{color:#d9eee2}
+.pbtn i{grid-row:span 2;width:12px;height:12px;border-radius:50%;margin-top:6px;font-style:normal}
+.pbtn strong{font-size:16px}
+.pbtn small{font-size:14px;color:var(--mute)}
+.detail{background:var(--panel);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.detail .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px 20px;margin:18px 0 20px}
+.detail .meta div{border-top:2px solid var(--pine);padding-top:8px}
+.detail .meta dt{font-size:13px;color:var(--mute)}
+.detail .meta dd{margin:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px}
+.day h4{margin:0 0 6px;font-size:15px;color:var(--pine)}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.day li time{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--ink)}
+.day li em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.cal{background:var(--panel)}
+.months,.crow{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr);gap:12px;align-items:center}
+.mgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mgrid span{font-size:13px;color:var(--mute);text-align:center;border-left:1px solid var(--line)}
+.crow{padding:10px 0;border-top:1px solid var(--line)}
+.crow b{font-size:15px;font-weight:500}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;color:#fff;font-size:13px;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{font-size:15px;color:var(--mute)}
+.card .tag{display:inline-block;font-size:13px;color:var(--pine);font-weight:700;margin-bottom:6px}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.site{background:var(--pine);color:#fff;border-radius:14px;padding:20px 22px}
+.site.d{background:var(--lake)}
+.site p{color:#e7f3ec;font-size:15px}
+.site h3{margin-bottom:6px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.rrow{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rrow .m{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.rrow .m i{display:block;height:100%;background:var(--pine);border-radius:7px}
+.rrow output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.rrow.top .m i{background:var(--fire)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps .card h3{color:var(--pine)}
+footer{background:var(--pineD);color:#cfe4d7;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff}
+@media(max-width:900px){.hero .wrap,.prog,.res{grid-template-columns:minmax(0,1fr)}.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plist,.sites,.steps{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fact{padding:10px}.fact b{font-size:20px}.months,.crow{grid-template-columns:minmax(0,1fr)}.months>span{display:none}.rrow{grid-template-columns:minmax(0,1fr) 4em}.rrow .m{grid-column:1/-1;grid-row:2}.links{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flame{animation:none!important}}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(.82) skewX(3deg)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="주 메뉴"><div class="wrap">
+  <a class="brand" href="#top">청풍마음쉼터</a>
+  <div class="links"><a href="#programs">프로그램</a><a href="#calendar">연간 일정</a><a href="#facilities">시설·위치</a><a href="#results">운영 실적</a><a href="#guide">이용 안내</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>청풍호 숲속에서<br>쉬고, 도전하고, 자라는 곳</h1>
+    <p class="lead">충청북도학생수련원 제천분원 청풍마음쉼터는 제천 청풍호 숲과 단양 남한강 동대캠프에서 학생 체험·탐험활동, 가족 캠프, 교직원 힐링 연수를 운영합니다.</p>
+  </div>
+  <div class="facts" aria-label="2027년 운영 계획">
+    <div class="fact"><b>6개</b><span>2027 운영 과정</span></div>
+    <div class="fact"><b>49기</b><span>연간 운영 기수</span></div>
+    <div class="fact"><b>2,000명</b><span>계획 참여 인원</span></div>
+  </div>
+</div></header>
+
+<svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="청풍호와 산, 소나무 숲 사이 숲속의 집과 모닥불 풍경">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="light-dark(#cfe3d8,#16302a)"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#5b9cc0,#24577a)"/><stop offset="1" stop-color="light-dark(#2a6f97,#153a55)"/></linearGradient>
+    <g id="pine"><path d="M0 0 L-16 30 H-7 L-22 58 H-9 L-26 88 H26 L9 58 H22 L7 30 H16 Z"/><rect x="-3" y="88" width="6" height="12" fill="light-dark(#5a3d28,#3a281b)"/></g>
+  </defs>
+  <rect width="1200" height="380" fill="url(#sky)"/>
+  <circle cx="1010" cy="70" r="34" fill="light-dark(#fff6e0,#e9e3c7)" opacity=".9"/>
+  <path d="M0 210 C120 140 210 120 320 170 S520 110 640 150 S860 90 980 140 S1140 120 1200 150 V260 H0Z" fill="light-dark(#a9c9b8,#21423a)"/>
+  <path d="M0 240 C150 180 260 190 380 220 S600 170 760 205 S1000 170 1200 215 V270 H0Z" fill="light-dark(#7fae95,#1b3a2d)"/>
+  <rect y="250" width="1200" height="60" fill="url(#water)"/>
+  <g stroke="light-dark(#ffffff,#9cc7e0)" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M80 268h60M260 282h90M520 270h50M700 290h80M930 274h70M1080 288h50"/></g>
+  <path d="M0 300 C200 285 420 292 600 298 S1000 286 1200 296 V380 H0Z" fill="light-dark(#2f7350,#123222)"/>
+  <g id="trees" fill="light-dark(#1d5a3c,#0b2a1b)"></g>
+  <g transform="translate(560 300)">
+    <path d="M0 0 L48 -38 L96 0Z" fill="light-dark(#b8452a,#8f3420)"/><rect x="10" y="0" width="76" height="46" fill="light-dark(#f4ede2,#c9bfae)"/><rect x="10" y="0" width="76" height="6" fill="#0002"/><rect x="38" y="16" width="20" height="30" fill="light-dark(#6b4a33,#4a3324)"/><rect x="18" y="14" width="14" height="12" fill="light-dark(#ffd98a,#ffcf6a)"/><rect x="64" y="14" width="14" height="12" fill="light-dark(#ffd98a,#ffcf6a)"/>
+  </g>
+  <g transform="translate(680 312) scale(.78)">
+    <path d="M0 0 L48 -38 L96 0Z" fill="light-dark(#b8452a,#8f3420)"/><rect x="10" y="0" width="76" height="46" fill="light-dark(#f4ede2,#c9bfae)"/><rect x="38" y="16" width="20" height="30" fill="light-dark(#6b4a33,#4a3324)"/><rect x="18" y="14" width="14" height="12" fill="light-dark(#ffd98a,#ffcf6a)"/>
+  </g>
+  <g transform="translate(840 356)">
+    <ellipse cx="0" cy="6" rx="46" ry="8" fill="#0003"/>
+    <path d="M-22 6 L22 -4 M-22 -4 L22 6" stroke="light-dark(#6b4a33,#4a3324)" stroke-width="7" stroke-linecap="round"/>
+    <path class="flame" d="M-14 0 C-18 -20 -4 -26 0 -46 C6 -28 20 -22 14 0Z" fill="var(--fire)"/>
+    <path class="flame" d="M-6 0 C-8 -12 0 -16 2 -28 C6 -16 12 -12 8 0Z" fill="light-dark(#ffc94a,#ffd166)"/>
+  </g>
+</svg>
+
+<section class="band" id="programs"><div class="wrap">
+  <div class="sec-head"><h2>2027 프로그램</h2><p>과정을 고르면 운영 기간, 대상, 활동 내용과 일정표를 볼 수 있습니다.</p></div>
+  <div class="prog">
+    <div class="plist" role="tablist" aria-label="프로그램 목록" id="plist"></div>
+    <article class="detail" id="detail" role="tabpanel" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section class="band cal" id="calendar"><div class="wrap">
+  <div class="sec-head"><h2>연간 운영 일정</h2><p>봄에는 학생자치 리더십캠프, 여름에는 가족 캠프와 교직원 연수, 가을에는 동대탐험활동이 열립니다.</p></div>
+  <div class="months"><span></span><div class="mgrid" id="mgrid"></div></div>
+  <div id="crows"></div>
+</div></section>
+
+<section class="band" id="facilities"><div class="wrap">
+  <div class="sec-head"><h2>시설과 위치</h2><p>청풍마음쉼터 본관 시설과 단양 동대캠프 두 곳에서 활동합니다.</p></div>
+  <div class="sites">
+    <div class="site"><h3>청풍마음쉼터</h3><p>충북 제천시 청풍면 학현리 · 청풍호 인근 숲속 수련시설<br>리더십캠프 · 마음근육 성장캠프 · 가족캠프 · 교직원 연수</p></div>
+    <div class="site d"><h3>동대캠프</h3><p>충북 단양군 영춘면 영부로 2549 · 남한강과 소백산 자락<br>동대탐험활동(2박 3일 야영)</p></div>
+  </div>
+  <div class="fac" id="fac"></div>
+</div></section>
+
+<section class="band cal" id="results"><div class="wrap">
+  <div class="sec-head"><h2>2026년 운영 실적</h2><p>2026년 한 해 66기, 2,459명(연인원 5,265명)이 청풍마음쉼터를 이용했습니다.</p></div>
+  <div class="res">
+    <div><h3 style="margin-bottom:10px">과정별 참여 인원</h3><div id="ppl"></div></div>
+    <div><h3 style="margin-bottom:10px">과정별 만족도</h3><div id="sat"></div></div>
+  </div>
+  <p class="note">만족도는 2026년 10월 27일 집계 기준이며, 연말 최종 결과에 따라 바뀔 수 있습니다. 교직원·일반단체 활동지원은 만족도 조사를 하지 않았습니다.</p>
+</div></section>
+
+<section class="band" id="guide"><div class="wrap">
+  <div class="sec-head"><h2>이용 안내</h2><p>이용하는 사람과 목적에 따라 신청 방법이 다릅니다.</p></div>
+  <div class="steps">
+    <div class="card"><span class="tag">학교 단위</span><h3>학생 캠프·탐험활동</h3><p>리더십캠프, 마음근육 성장캠프, 동대탐험활동은 도내 학교가 학급·학생자치회 단위로 신청합니다. 기수별 인솔교사가 함께 참여합니다.</p></div>
+    <div class="card"><span class="tag">가족 단위</span><h3>가족캠프·시설 개방</h3><p>세대공감 가족캠프와 교육가족 시설 개방(생활실, 야외취사장, 모닥불 체험)은 충청북도학생수련원 홈페이지에서 예약·신청합니다.</p></div>
+    <div class="card"><span class="tag">교직원·단체</span><h3>연수·단체 활동</h3><p>몸살림 마음살림 연수는 도내 교직원 대상입니다. 교직원·일반단체 세미나와 연찬회 장소 지원은 공문 발송 전에 일정을 먼저 협의해 주세요.</p></div>
+  </div>
+  <p class="note">모든 프로그램 일정과 내용은 기관 사정에 따라 바뀔 수 있습니다. 우천 시에는 스포츠 스태킹, 협동 도미노, 공예 체험 등 실내 대체 프로그램으로 운영합니다.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>충청북도학생수련원 제천분원 청풍마음쉼터</b><br>충북 제천시 청풍면 학현리 · 동대캠프 충북 단양군 영춘면 영부로 2549</div>
+  <div>자연과 삶에서 꿈을 찾는 자기성장 교육</div>
+</div></footer>
+
+<script>
+{
+const C={pine:'var(--pine)',lake:'var(--lake)',fire:'var(--fire)',moss:'light-dark(#6b8f2a,#9cc35a)',plum:'light-dark(#7a4d8c,#b58cc8)',slate:'light-dark(#4d6470,#8fa9b6)'};
+const P=[
+ {id:'leader',name:'학생자치 리더십캠프',short:'중·고 학생자치회 · 1박 2일',color:C.lake,period:'3월~4월',len:'1박 2일 · 7기',who:'도내 중·고 학생자치회 임원과 인솔교사',cap:'기수별 45명(학생 40, 교사 5)',place:'청풍마음쉼터',m:[3,4],
+  desc:'소통과 협력 중심의 활동으로 학생자치회의 리더십과 공동체 역량을 키웁니다.',
+  acts:['공감과 소통의 리더십 특강','나의 작품 만들기','위 아더 팀빌딩','제천 산악 익스트림 챌린지','보드게임 자율휴식'],
+  days:[['1일차',[['11:00','시작의 시간','일정·생활 안내, 생활관 입실'],['13:00','리더십 특강','컬러·놀이 또는 카드 활용 중 선택'],['16:00','힐링을 위한 나의 작품 만들기',''],['17:00','학교자치회','학교 자체 프로그램'],['19:00','위 아더 팀빌딩','단체 협동 활동'],['21:00','하루 정리하기','']]],
+        ['2일차',[['07:00','기상, 인원·건강 확인',''],['09:30','산악 익스트림 챌린지','제천산악체험장'],['12:00','점심 식사',''],['13:00','맺음의 시간','소감문·설문 작성'],['14:00','귀가','']]]]},
+ {id:'mind',name:'마음근육 성장캠프',short:'초·중·고 학생 · 1박 2일',color:C.pine,period:'5월~10월',len:'1박 2일 · 11기',who:'도내 초·중·고 학생과 인솔교사',cap:'기수별 65명(학생 60, 교사 5)',place:'청풍마음쉼터',m:[5,10],
+  desc:'숲 체험과 공예, 요가로 친구와 바른 관계를 맺고 스스로 성장하는 힘을 기릅니다.',
+  acts:['심폐소생술·AED 안전교육','자기표현 명찰 만들기','오감성취 숲 교육','힐링요가','필사적 공예','레크리에이션·캠프파이어'],
+  days:[['1일차',[['11:00','생활 안내·안전교육','심폐소생술, 자동심장충격기 실습'],['13:30','너의 이름은','자기표현 명찰, 미디어 아이스브레이킹'],['14:30','오감성취 숲 교육','자연에서 오감으로 배우는 숲 체험'],['17:30','판 위의 친구들','보드게임 자율활동'],['19:30','레크리에이션·캠프파이어',''],['22:30','취침 점검','']]],
+        ['2일차',[['07:00','기상, 인원·건강 확인',''],['09:00','생활관 정리',''],['09:30','힐링요가 / 필사적 공예','두 활동을 순환'],['11:30','맺음의 시간','활동 영상, 소감문·설문'],['13:00','학교 출발','']]]]},
+ {id:'family',name:'세대공감 가족캠프',short:'학생 동반 가족 · 1박 2일',color:C.fire,period:'8월',len:'1박 2일 · 1기',who:'도내 초·중·고 학생을 동반한 교육가족',cap:'50명(학생 25, 학부모 25)',place:'청풍마음쉼터',m:[8,8],
+  desc:'숲에서 함께 놀고 쉬며 세대 간 소통과 가족의 유대를 다집니다.',
+  acts:['숲에서 놀자','맷돌커피(학부모)','공예 체험(학생)','가족 힐링요가·명상','레크리에이션·캠프파이어'],
+  days:[['1일차',[['10:30','수련원 도착','개별 입소'],['11:00','시작의 시간','개회식, 생활 안내'],['13:30','오감성취 숲 교육','숲에서 놀자'],['17:00','가족과 함께 쉼',''],['19:30','레크리에이션·캠프파이어','세대공감 관계 형성 활동']]],
+        ['2일차',[['08:00','아침 식사, 생활관 정리',''],['09:00','맷돌커피 / 공예 체험','학부모는 핸드드립, 학생은 부모님께 드릴 작품'],['10:00','힐링요가와 명상','가족 단체요가'],['12:40','맺음의 시간','활동 영상, 소감문·설문'],['13:10','개별 귀가','']]]]},
+ {id:'dongdae',name:'동대탐험활동',short:'초·중·고 학생 · 2박 3일 야영',color:C.moss,period:'9월~10월',len:'2박 3일 · 4기',who:'도내 초·중·고 학생과 인솔교사',cap:'기수별 35명(학생 30, 교사 5)',place:'동대캠프(단양 영춘)',m:[9,10],
+  desc:'텐트 야영과 자체 취사, 남한강 고무보트와 소백산 자락길 트레킹으로 도전과 성취를 경험합니다. 청소년성취포상제 자기도전·국제성취 동장 수준을 적용합니다.',
+  acts:['텐트 치기·캠핑 기초','남한강 고무보트','체인지 앱 미션 오리엔티어링','소백산 자락길 트레킹(약 9km)','필사적 공예','자체 취사·캠프파이어'],
+  days:[['1일차',[['10:00','동대캠프 입소','학교별'],['11:00','캠핑 안전교육','화재 예방, 응급처치'],['13:00','텐트 치기와 캠핑 기초',''],['14:00','남한강 고무보트 체험',''],['17:30','저녁 자체 취사',''],['19:00','레크리에이션','장기자랑']]],
+        ['2일차',[['09:30','미션 오리엔티어링','체인지 앱 활용, 북벽테마공원'],['13:30','소백산 자락길 트레킹','숲해설사 동행, 약 9km'],['17:00','저녁 자체 취사',''],['19:00','캠프파이어','활동 소감 나눔']]],
+        ['3일차',[['07:30','아침 취사, 텐트 걷기',''],['09:30','필사적 공예',''],['11:30','필사, 설문·소감문',''],['13:30','귀가','']]]]},
+ {id:'staff',name:'몸살림 마음살림 연수',short:'도내 교직원 · 1박 2일',color:C.plum,period:'7월~8월',len:'1박 2일 · 6기',who:'도내 교직원',cap:'기수별 30명',place:'청풍마음쉼터',m:[7,8],
+  desc:'숲 치유와 명상으로 직무 스트레스를 풀고 몸과 마음을 회복하는 교직원 힐링 연수입니다.',
+  acts:['싱잉볼 명상','한방차 체험','해먹 명상','천연테라피 만들기','모닥불 명상','맷돌커피','힐링요가'],
+  days:[['1일차',[['11:00','도착, 오리엔테이션',''],['13:30','숲치유 프로그램','싱잉볼 명상, 한방차, 해먹 명상'],['16:30','휴식',''],['19:30','몸챙김 마음챙김','천연테라피 만들기, 모닥불 명상']]],
+        ['2일차',[['06:30','힐링 건강 체조',''],['09:00','맷돌커피, 힐링요가·명상',''],['13:00','끝맺음','설문, 나의 생각 발표']]]]},
+ {id:'open',name:'시설 개방·단체 활동 지원',short:'교육가족 · 교직원·일반단체',color:C.slate,period:'연중',len:'1박 2일 · 각 10기',who:'학생·교직원 가족 단위 / 교육청 소속 교직원과 일반단체',cap:'가족 기수별 40명, 단체 기수별 20명',place:'청풍마음쉼터',m:[1,12],
+  desc:'기관 운영에 지장이 없는 범위에서 생활실과 야외취사장을 개방하고, 교직원·단체의 세미나와 연찬회 장소를 지원합니다.',
+  acts:['생활실 숙박','야외취사장','모닥불 체험','세미나·연찬회 장소'],days:[]}
+];
+const F=[['숲속의 집','생활실 · 5개 동 12실','학생 7명, 교직원 3명이 함께 쓰는 숲속 숙소'],['푸른바람 맑은 숲','식당·강당','1층 단체 급식 식당과 보건실, 2층 강당에서 행사와 힐링요가'],['수련센터','강의실·공예체험실','강의실, 자연공예체험실, 방문 교직원 힐링스테이(2023년 준공)'],['들꽃마을','연수동','명상 활동 공간'],['야외학습장','야외 프로그램','공예 활동 등 야외 수업'],['동대캠프','단양 영춘면 · 5개 동','생활실 4, 사무실, 화장실·샤워실, 취사실(2023년 증축)']];
+const R=[['학생자치 리더십캠프',280,91.63],['마음근육 성장캠프',703,91.65],['세대공감 가족캠프',60,99.67],['동대탐험활동',124,93.34],['몸살림 마음살림 연수',175,97.48],['교직원·일반단체 활동지원',557,null],['교육가족 시설 개방',560,97.97]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#plist').innerHTML=P.map((p,i)=>`<button class="pbtn" role="tab" id="tab-${p.id}" aria-controls="detail" aria-selected="${i===0}"><i style="background:${p.color}"></i><strong>${p.name}</strong><small>${p.short}</small></button>`).join('');
+const show=id=>{
+  const p=P.find(x=>x.id===id)||P[0];
+  document.querySelectorAll('.pbtn').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+p.id));
+  $('#detail').innerHTML=`<h3 style="font-size:clamp(22px,2.6vw,28px)">${p.name}</h3><p style="margin-top:8px">${p.desc}</p>
+  <dl class="meta"><div><dt>운영 기간</dt><dd>${p.period}</dd></div><div><dt>과정·기수</dt><dd>${p.len}</dd></div><div><dt>대상</dt><dd>${p.who}</dd></div><div><dt>정원</dt><dd>${p.cap}</dd></div><div><dt>장소</dt><dd>${p.place}</dd></div></dl>
+  <div class="chips">${p.acts.map(a=>`<span>${a}</span>`).join('')}</div>
+  ${p.days.length?`<div class="days">${p.days.map(([d,items])=>`<div class="day"><h4>${d}</h4><ol>${items.map(([t,n,e])=>`<li><time>${t}</time><span>${n}${e?`<em>${e}</em>`:''}</span></li>`).join('')}</ol></div>`).join('')}</div><p class="note">주요 일정만 추렸습니다. 식사·정비 시간은 생략했으며 기수별로 달라질 수 있습니다.</p>`:`<p class="note">일정은 이용 단체와 협의해 정합니다.</p>`}`;
+};
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b){show(b.id.slice(4));try{localStorage.setItem('cp-prog',b.id.slice(4))}catch(_){}}});
+$('#plist').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const bs=[...document.querySelectorAll('.pbtn')];let i=bs.indexOf(document.activeElement);i=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].focus();bs[i].click()});
+let saved=null;try{saved=localStorage.getItem('cp-prog')}catch(_){}
+show(saved||'leader');
+
+$('#mgrid').innerHTML=Array.from({length:12},(_,i)=>`<span>${i+1}월</span>`).join('');
+$('#crows').innerHTML=P.map(p=>{const l=(p.m[0]-1)/12*100,w=(p.m[1]-p.m[0]+1)/12*100;return `<div class="crow"><b>${p.name}</b><div class="track"><div class="bar" style="left:${l}%;width:${w}%;background:${p.color}">${p.period}</div></div></div>`}).join('');
+
+$('#fac').innerHTML=F.map(([n,t,d])=>`<div class="card"><span class="tag">${t}</span><h3>${n}</h3><p>${d}</p></div>`).join('');
+
+const maxP=Math.max(...R.map(r=>r[1])),maxS=Math.max(...R.filter(r=>r[2]).map(r=>r[2]));
+$('#ppl').innerHTML=R.map(([n,p])=>`<div class="rrow"><span>${esc(n)}</span><div class="m"><i style="width:${p/maxP*100}%"></i></div><output>${p.toLocaleString()}명</output></div>`).join('');
+$('#sat').innerHTML=R.filter(r=>r[2]!==null).map(([n,,s])=>`<div class="rrow${s===maxS?' top':''}"><span>${esc(n)}</span><div class="m"><i style="width:${(s-80)/20*100}%"></i></div><output>${s.toFixed(2)}</output></div>`).join('')+'<p class="note" style="margin-top:8px">막대는 80점부터 100점 범위로 그렸습니다.</p>';
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const xs=[30,90,150,210,270,340,410,470,800,890,960,1030,1090,1150,1190,500,950];
+$('#trees').innerHTML=xs.map(x=>{const s=.7+rnd()*.6;return `<use href="#pine" transform="translate(${x} ${300-88*s+rnd()*10}) scale(${s.toFixed(2)})"/>`}).join('');
+}
+</script>
+</body>
+</html>
